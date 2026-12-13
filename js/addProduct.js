@@ -22,9 +22,10 @@ request.onsuccess = function (event) {
 
       if (existingProduct) {
         // If product exists, update quantity
-        existingProduct.strip += product.strip;
-        // existingProduct.tabstrip += product.tabstrip;
-        existingProduct.tablet += product.strip * product.tabstrip;
+        // Number() guards against values saved as text by the old edit form
+        existingProduct.strip = (Number(existingProduct.strip) || 0) + product.strip;
+        existingProduct.tablet =
+          (Number(existingProduct.tablet) || 0) + product.strip * product.tabstrip;
 
         const updateRequest = objectStore.put(existingProduct);
         updateRequest.onsuccess = function () {

@@ -222,7 +222,11 @@ function updateSellingPrice() {
   const productName = productNameInput.value.trim();
   const product = findProductByName(productName);
   if (product) {
-    sellingPriceInput.value = product.tabletsellingPrice;
+    // Older edited records stored the price as "tabletSellingPrice"
+    const price = Number(
+      product.tabletsellingPrice ?? product.tabletSellingPrice ?? 0
+    );
+    sellingPriceInput.value = price ? Math.round(price * 100) / 100 : "";
     costPriceInput.value =
       typeof product.costPrice === "number"
         ? product.costPrice.toFixed(2)
