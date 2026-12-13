@@ -88,6 +88,8 @@ document.addEventListener("DOMContentLoaded", function () {
       productNameInput.value = "";
       quantityInput.value = "";
       sellingPriceInput.value = "";
+      document.getElementById("costPrice").value = "";
+      document.getElementById("expiry").value = "";
 
       errorMessage.textContent = ""; // Clear error message
       alert("Product sold successfully!");
@@ -204,23 +206,35 @@ function displayProductList() {
 
 const productNameInput = document.getElementById("productName");
 const sellingPriceInput = document.getElementById("sellingPrice");
+const costPriceInput = document.getElementById("costPrice");
+const expiryInput = document.getElementById("expiry");
 
 // Function to find a product by name
 function findProductByName(name) {
+  if (!products) return undefined; // DB not loaded yet
   return products.find(
     (product) => product.productName.toLowerCase() === name.toLowerCase()
   );
 }
 
-// Function to update selling price based on product name
+// Fill selling price, cost price and expiry based on product name
 function updateSellingPrice() {
   const productName = productNameInput.value.trim();
   const product = findProductByName(productName);
   if (product) {
     sellingPriceInput.value = product.tabletsellingPrice;
+    costPriceInput.value =
+      typeof product.costPrice === "number"
+        ? product.costPrice.toFixed(2)
+        : product.costPrice ?? "";
+    expiryInput.value = product.expiry ?? "";
   } else {
-    sellingPriceInput.value = ""; // Clear selling price if product not found
+    // Clear auto-filled fields if product not found
+    sellingPriceInput.value = "";
+    costPriceInput.value = "";
+    expiryInput.value = "";
   }
+  updateTotalAmount();
 }
 
 // Event listener for product name input
